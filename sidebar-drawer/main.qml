@@ -18,7 +18,7 @@ Window {
     property bool openedViaHover: false
     property real lastToggleTime: 0
 
-    width: isOpen ? 370 : 0
+    width: isOpen ? 366 : 0
     height: Screen.desktopAvailableHeight || Screen.height
     x: 0
     y: 0
@@ -111,7 +111,7 @@ Window {
     }
 
     function pollStatus() {
-        var statusScript = "$HOME/dotfiles/scripts/get-nitro-status.sh";
+        var statusScript = "$HOME/dotfiles/useful-scripts/utils/get-nitro-status.sh";
         statusSource.connectSource(statusScript);
     }
 
@@ -282,9 +282,9 @@ Window {
     // =========================================================================
     Rectangle {
         id: drawerBody
-        width: 350
-        height: parent.height - 20
-        y: 10
+        width: parent.width - 16
+        height: parent.height - 16
+        y: 8
 
         // Slide Animation
         x: drawerWindow.isOpen ? 8 : -width - 20

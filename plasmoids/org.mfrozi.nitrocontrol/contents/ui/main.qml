@@ -71,7 +71,7 @@ PlasmoidItem {
     }
 
     function pollStatus() {
-        var statusScript = "$HOME/dotfiles/scripts/get-nitro-status.sh";
+        var statusScript = "$HOME/dotfiles/useful-scripts/utils/get-nitro-status.sh";
         statusSource.connectSource(statusScript);
     }
 
