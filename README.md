@@ -11,14 +11,14 @@ It includes Oh My Zsh with Spaceship Prompt and a custom theme, DNSCrypt-Proxy c
 
 - Linux scripts target Arch Linux (pacman) with systemd and iptables.
 - Run setup scripts as a regular user; they use sudo when needed.
-- The master installer [install.sh](install.sh) runs every script under [scripts](scripts/) including root-only or WIP scripts like [scripts/setup-port-cloudflare-dns.sh](scripts/setup-port-cloudflare-dns.sh), [scripts/asdf-setup.sh](scripts/asdf-setup.sh), and [scripts/dev-environment-setup.sh](scripts/dev-environment-setup.sh).
+- The master installer [install.sh](install.sh) runs every script under (setup-scripts/) including root-only or WIP scripts like [setup-scripts/setup-port-cloudflare-dns.sh](setup-scripts/setup-port-cloudflare-dns.sh), [setup-scripts/asdf-setup.sh](setup-scripts/asdf-setup.sh), and [setup-scripts/dev-environment-setup.sh](setup-scripts/dev-environment-setup.sh).
 - The Zsh prompt uses Spaceship by default; install it or switch to the custom theme in [zsh/.zshrc](zsh/.zshrc).
 - The Zsh config loads an optional env file from [credentials](credentials/) which is git-ignored.
-- The DNSCrypt setup script [scripts/setup-dnscrypt-proxy.sh](scripts/setup-dnscrypt-proxy.sh) disables systemd-resolved, rewrites /etc/resolv.conf, and makes it immutable.
+- The DNSCrypt setup script [setup-scripts/setup-dnscrypt-proxy.sh](setup-scripts/setup-dnscrypt-proxy.sh) disables systemd-resolved, rewrites /etc/resolv.conf, and makes it immutable.
 
 ## 🚀 Quick Start
 
-Use the manual steps to run only what you need. The master installer [install.sh](install.sh) runs every script under [scripts](scripts/) and can stop if a script requires sudo or is still WIP.
+Use the manual steps to run only what you need. The master installer [install.sh](install.sh) runs every script under (setup-scripts/) and can stop if a script requires sudo or is still WIP.
 
 ### Manual Steps (recommended)
 
@@ -32,22 +32,22 @@ Use the manual steps to run only what you need. The master installer [install.sh
 2. **Run the Zsh setup script:**
 
    ```bash
-   chmod +x scripts/setup-zsh.sh
-   ./scripts/setup-zsh.sh
+   chmod +x setup-scripts/setup-zsh.sh
+   ./setup-scripts/setup-zsh.sh
    ```
 
 3. **Run the DNSCrypt-Proxy setup script (non-root):**
 
    ```bash
-   chmod +x scripts/setup-dnscrypt-proxy.sh
-   ./scripts/setup-dnscrypt-proxy.sh
+   chmod +x setup-scripts/setup-dnscrypt-proxy.sh
+   ./setup-scripts/setup-dnscrypt-proxy.sh
    ```
 
 4. **Run the port-specific Cloudflare DNS setup (optional, requires sudo):**
 
    ```bash
-   chmod +x scripts/setup-port-cloudflare-dns.sh
-   sudo ./scripts/setup-port-cloudflare-dns.sh
+   chmod +x setup-scripts/setup-port-cloudflare-dns.sh
+   sudo ./setup-scripts/setup-port-cloudflare-dns.sh
    ```
 
 5. **Windows PowerShell profile (Windows only):**
@@ -85,15 +85,28 @@ dotfiles/
 │   ├── captive-portals.txt               # Captive portal exceptions
 │   ├── cloaking-rules.txt                # DNS cloaking rules
 │   └── forwarding-rules.txt              # DNS forwarding rules
-├── scripts/                               # Automated setup scripts
-│   ├── setup-zsh.sh                      # Zsh and Oh My Zsh installation
-│   ├── setup-dnscrypt-proxy.sh           # DNSCrypt-Proxy setup for Arch Linux
-│   ├── setup-port-cloudflare-dns.sh      # Route specific ports to Cloudflare DNS
-│   ├── setup-plasma-sidebar.sh           # KDE Plasma 6 customizable sidebar setup
-│   ├── setup-plasma-sidebar.js           # Plasma 6 JS layout definition
-│   ├── toggle-plasma-sidebar.sh          # Hotkey toggle helper script
-│   ├── asdf-setup.sh                     # ASDF version manager setup
-│   └── dev-environment-setup.sh          # Development environment setup
+├── setup-scripts/                         # Automated setup scripts (one-time setup)
+│   ├── setup-zsh.sh                       # Zsh and Oh My Zsh installation
+│   ├── setup-dnscrypt-proxy.sh            # DNSCrypt-Proxy setup for Arch Linux
+│   ├── setup-port-cloudflare-dns.sh       # Route specific ports to Cloudflare DNS
+│   ├── setup-plasma-sidebar.sh            # KDE Plasma 6 customizable sidebar setup
+│   ├── setup-plasma-sidebar.js            # Plasma 6 JS layout definition
+│   ├── setup-nitro-permissions.sh         # Nitro hardware control permissions
+│   ├── asdf-setup.sh                      # ASDF version manager setup
+│   └── dev-environment-setup.sh           # Development environment setup
+├── useful-scripts/                        # Runnable day-to-day scripts
+│   ├── toggle-battery-limit.sh            # Toggle Acer battery health limit (80%/100%)
+│   ├── toggle-fan-turbo.sh                # Toggle Nitro fan turbo mode
+│   ├── toggle-sshd.sh                     # Toggle SSH daemon
+│   ├── minecraft-chat-bridge-discord-webhook.py        # Minecraft chat -> Discord bridge
+│   ├── minecraft-chat-bridge-discord-webhook-SHC.py    # Minecraft chat -> Discord bridge (SHC)
+│   └── utils/                             # Helpers, monitors and daemons
+│       ├── get-nitro-status.sh            # Nitro hardware status JSON for plasmoids
+│       ├── nitro-key-daemon.py            # NitroSense hotkey background daemon
+│       ├── sniff-nitro-key.py             # NitroSense hotkey diagnostic sniffer
+│       ├── toggle-plasma-sidebar.sh       # Sidebar hotkey toggle helper
+│       ├── toggle-sidebar-drawer.sh       # Sidebar drawer toggle helper
+│       └── teamviewer-minimized.sh        # Teamviewer runner helper
 ├── shortcuts/
 │   └── shortcuts.md                      # Quick reference commands and shortcuts
 └── windows/
@@ -167,8 +180,8 @@ dotfiles/
 - **Global shortcut triggers:**
   - `Meta + Alt + S` (keyboard toggle)
   - Dedicated **Acer NitroSense** hardware key (`Launch (1)` / `XF86Launch1`)
-- **Toggle helper:** [scripts/toggle-plasma-sidebar.sh](scripts/toggle-plasma-sidebar.sh) (switches between autohide and pinned open)
-- **Setup script:** [scripts/setup-plasma-sidebar.sh](scripts/setup-plasma-sidebar.sh) (creates and configures the sidebar live idempotently)
+- **Toggle helper:** [useful-scripts/utils/toggle-plasma-sidebar.sh](useful-scripts/utils/toggle-plasma-sidebar.sh) (switches between autohide and pinned open)
+- **Setup script:** [setup-scripts/setup-plasma-sidebar.sh](setup-scripts/setup-plasma-sidebar.sh) (creates and configures the sidebar live idempotently)
 
 ### Development Tools
 
@@ -383,23 +396,23 @@ Get-Module -ListAvailable PSReadLine, posh-git, Terminal-Icons
 
 ```bash
 # Basic setup with defaults (ports 19132, 25565)
-sudo ./scripts/setup-port-cloudflare-dns.sh setup
+sudo ./setup-scripts/setup-port-cloudflare-dns.sh setup
 
 # View current rules
-sudo ./scripts/setup-port-cloudflare-dns.sh status
+sudo ./setup-scripts/setup-port-cloudflare-dns.sh status
 
 # Remove rules for specific ports
-sudo ./scripts/setup-port-cloudflare-dns.sh remove
+sudo ./setup-scripts/setup-port-cloudflare-dns.sh remove
 
 # Reset all iptables rules (WARNING: destructive)
-sudo ./scripts/setup-port-cloudflare-dns.sh reset
+sudo ./setup-scripts/setup-port-cloudflare-dns.sh reset
 
 # Environment variable overrides
 sudo PORTS="19132 25565 8080" CLOUDFLARE_DNS="1.0.0.1" \
-  ./scripts/setup-port-cloudflare-dns.sh setup
+  ./setup-scripts/setup-port-cloudflare-dns.sh setup
 
 # Preview changes without applying (Dry-run)
-sudo ./scripts/setup-port-cloudflare-dns.sh setup --dry-run
+sudo ./setup-scripts/setup-port-cloudflare-dns.sh setup --dry-run
 ```
 
 ## 🎯 Customization
@@ -512,20 +525,20 @@ Update-Profile -Force -Verbose
 
 ```bash
 # Show current routing rules
-sudo ./scripts/setup-port-cloudflare-dns.sh status
+sudo ./setup-scripts/setup-port-cloudflare-dns.sh status
 
 # Route additional ports to Cloudflare
-sudo PORTS="19132 25565 8080" ./scripts/setup-port-cloudflare-dns.sh setup
+sudo PORTS="19132 25565 8080" ./setup-scripts/setup-port-cloudflare-dns.sh setup
 
 # Use alternative DNS server
-sudo CLOUDFLARE_DNS="1.0.0.1" ./scripts/setup-port-cloudflare-dns.sh setup
+sudo CLOUDFLARE_DNS="1.0.0.1" ./setup-scripts/setup-port-cloudflare-dns.sh setup
 
 # Remove only this script's rules (safe)
-sudo ./scripts/setup-port-cloudflare-dns.sh remove
+sudo ./setup-scripts/setup-port-cloudflare-dns.sh remove
 
 # Back up rules before reset
-sudo ./scripts/setup-port-cloudflare-dns.sh status > iptables-backup-$(date +%s).txt
-sudo ./scripts/setup-port-cloudflare-dns.sh reset
+sudo ./setup-scripts/setup-port-cloudflare-dns.sh status > iptables-backup-$(date +%s).txt
+sudo ./setup-scripts/setup-port-cloudflare-dns.sh reset
 ```
 
 ## 📝 Planned Enhancements

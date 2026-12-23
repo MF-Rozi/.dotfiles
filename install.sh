@@ -5,7 +5,7 @@
 # ------------------------------------------------------
 # This script automates the setup of the entire environment
 # by executing all the individual setup scripts located
-# in the 'scripts' directory.
+# in the 'setup-scripts' directory.
 #
 # To run:
 # 1. cd ~/dotfiles
@@ -25,7 +25,7 @@ main() {
     # Get the absolute path of the directory where this script is located
     local base_dir
     base_dir=$(dirname "$(realpath "$0")")
-    local scripts_dir="$base_dir/scripts"
+    local scripts_dir="$base_dir/setup-scripts"
 
     echo -e "${BLUE}Starting dotfiles setup...${NC}"
 
